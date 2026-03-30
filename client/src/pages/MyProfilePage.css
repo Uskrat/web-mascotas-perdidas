@@ -1,0 +1,289 @@
+/* --- CONTENEDOR Y FONDO --- */
+.profile-page {
+  background-color: #f8f9fa; /* Un gris muy claro para que resalten las tarjetas blancas */
+  min-height: 100vh;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* --- HEADER CON GRADIENTE MODERNO --- */
+.profile-header {
+  background: linear-gradient(135deg, #f39c12 0%, #d35400 100%);
+  color: white;
+  padding: 80px 0 60px;
+  text-align: center;
+  box-shadow: inset 0 -10px 20px rgba(0,0,0,0.05);
+}
+
+.profile-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.profile-header p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+}
+
+/* --- CONTENIDO Y LISTADO --- */
+.profile-content {
+  margin-top: -40px; /* Sube las tarjetas sobre el header */
+  padding-bottom: 80px;
+  max-width: 900px !important; /* Centramos más el contenido */
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+/* --- TARJETA DE HISTORIAL (EL CORAZÓN) --- */
+.history-item-card {
+  background: white;
+  border-radius: 20px;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 140px 1fr auto;
+  gap: 30px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  border: 1px solid rgba(0,0,0,0.03);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  align-items: flex-start;
+}
+
+.history-item-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+  border-color: #f39c12;
+}
+
+/* --- IMAGEN Y BADGE FLOTANTE --- */
+.item-img-wrap {
+  position: relative;
+  width: 140px;
+  height: 140px;
+}
+
+.item-img-wrap img {
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+/* El badge ahora flota sobre la imagen */
+.item-img-wrap .badge-status {
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 30px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  border: 2px solid white;
+}
+
+/* --- DETALLES Y TEXTOS --- */
+.item-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.item-main-info h3 {
+  margin: 0;
+  color: #2c3e50;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.item-id {
+  font-size: 13px;
+  color: #95a5a6;
+  font-family: monospace;
+}
+
+.item-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item-meta p {
+  margin: 0;
+  font-size: 14px;
+  color: #5d6d7e;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.item-desc {
+  background: #fdf2e9; /* Un tono crema muy suave */
+  padding: 12px 16px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  color: #784212;
+  border-left: 4px solid #f39c12;
+  margin-top: 5px;
+}
+
+/* --- INDICADOR DE ESTADO --- */
+.status-indicator {
+  background: #eafaf1;
+  color: #27ae60;
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  display: inline-block;
+}
+
+/* --- ESTADO VACÍO --- */
+.empty-history {
+  padding: 100px 20px;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  color: #95a5a6;
+  border: 2px dashed #bdc3c7;
+}
+
+/* --- RESPONSIVO --- */
+@media (max-width: 768px) {
+  .history-item-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+  }
+  
+  .item-meta p {
+    justify-content: center;
+  }
+}
+
+/* --- BARRA DE FILTROS EN PERFIL --- */
+.profile-filters {
+  background: white;
+  padding: 20px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+  margin-bottom: 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.search-box {
+  flex: 1;
+}
+
+.filter-input {
+  width: 100%;
+  padding: 12px 20px;
+  border-radius: 12px;
+  border: 1.5px solid #eee;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.filter-input:focus {
+  border-color: #f39c12;
+  box-shadow: 0 0 0 4px rgba(243, 156, 18, 0.1);
+}
+
+.status-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  padding: 8px 16px;
+  border-radius: 30px;
+  border: 1.5px solid #eee;
+  background: white;
+  font-size: 13px;
+  font-weight: 700;
+  color: #7f8c8d;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.pill:hover {
+  border-color: #f39c12;
+  color: #f39c12;
+}
+
+.pill.active {
+  background: #f39c12;
+  color: white;
+  border-color: #f39c12;
+  box-shadow: 0 4px 12px rgba(243, 156, 18, 0.2);
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 768px) {
+  .profile-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+.item-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 100%;
+  gap: 15px;
+}
+
+.btn-delete-history {
+  background: #fff5f5;
+  color: #e74c3c;
+  border: 1px solid #ffc9c9;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s ease;
+}
+
+.btn-delete-history:hover {
+  background: #e74c3c;
+  color: white;
+  border-color: #e74c3c;
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.2);
+  transform: scale(1.05);
+}
+
+.btn-delete-history:active {
+  transform: scale(0.95);
+}
+
+/* Ajuste responsivo para que el botón no se vea apretado */
+@media (max-width: 768px) {
+  .item-actions {
+    flex-direction: row;
+    width: 100%;
+    justify-content: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+  }
+}

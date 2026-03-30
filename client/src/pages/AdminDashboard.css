@@ -1,0 +1,347 @@
+/* ── VARIABLES DE DISEÑO (SISTEMA DE COLORES) ── */
+:root {
+  --primary: #6366f1;        /* Indigo */
+  --primary-hover: #4f46e5;
+  --bg-main: #f8fafc;        /* Slate 50 */
+  --text-main: #0f172a;      /* Slate 900 */
+  --text-muted: #64748b;     /* Slate 500 */
+  --border-color: #e2e8f0;   /* Slate 200 */
+  --card-bg: #ffffff;
+  
+  /* Estados */
+  --success: #10b981;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --info: #0ea5e9;
+
+  /* Sombras y Bordes */
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  --radius-lg: 16px;
+  --radius-md: 10px;
+}
+
+/* ── RECORRIDO GENERAL ── */
+.admin-page {
+  background-color: var(--bg-main);
+  min-height: 100vh;
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+}
+
+/* ── HERO Y NAVEGACIÓN (CLEAN LOOK) ── */
+.admin-hero {
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border-color);
+  padding: 48px 0 32px;
+}
+
+.hero-eyebrow {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: #1e293b;
+}
+
+.hero-title em {
+  font-style: normal;
+  color: var(--primary);
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-size: 1.1rem;
+}
+
+/* ── TABS (SEGMENTED CONTROL STYLE) ── */
+.admin-tabs-nav {
+  display: inline-flex;
+  background: #f1f5f9;
+  padding: 4px;
+  border-radius: 12px;
+  margin-top: 32px;
+  border: 1px solid var(--border-color);
+}
+
+.admin-tabs-nav .btn {
+  padding: 8px 24px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 8px;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+}
+
+.admin-tabs-nav .btn-primary {
+  background: var(--card-bg);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.admin-tabs-nav .btn-ghost {
+  color: var(--text-muted);
+  background: transparent;
+}
+
+.admin-tabs-nav .btn-ghost:hover {
+  color: var(--text-main);
+}
+
+/* ── CONTENEDOR DE TABLAS (CARDS) ── */
+.admin-card-table {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  margin-top: 40px;
+  overflow: hidden;
+  animation: fadeInUp 0.5s ease-out;
+}
+
+.table-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--border-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.stat-label {
+  padding: 0px;
+  font-weight: 500;
+  color: var(--text-muted);
+  
+  /* ── CENTRADO MAESTRO ── */
+  display: flex;            /* Activa el modo flexible */
+  align-items: center;      /* Centra el contenido verticalmente */
+  justify-content: center;   /* Centra el contenido horizontalmente */
+  text-align: center;       /* Asegura que el texto interno también esté centrado */
+  width: 100%;              /* Asegura que ocupe todo el ancho disponible para centrarse */
+}
+
+/* ── ESTILO DE TABLA ── */
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-table th {
+  background: #f8fafc;
+  padding: 14px 24px;
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.table-row {
+  transition: background-color 0.15s ease;
+}
+
+.table-row:hover {
+  background-color: #f1f5f9;
+}
+
+.admin-table td {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 0.9375rem;
+}
+
+/* ── MINI FORMULARIOS (ESTILO MODAL INTEGRADO) ── */
+.admin-mini-form {
+  margin: 24px;
+  padding: 32px;
+  background: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+}
+
+.form-editing {
+  border: 2px solid var(--primary);
+  background: #f5f3ff;
+}
+
+.form-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 24px;
+  color: #1e293b;
+}
+
+.form-input, .form-select {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.875rem;
+  transition: all 0.2s;
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+}
+
+/* ── BOTONES DE ACCIÓN (TEXTO SOLAMENTE) ── */
+.btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-action {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+}
+
+.btn-edit {
+  background: #e0e7ff;
+  color: #4338ca;
+}
+
+.btn-edit:hover {
+  background: #4338ca;
+  color: #fff;
+}
+
+.btn-location {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.btn-location:hover {
+  background: #92400e;
+  color: #fff;
+}
+
+.btn-delete-text {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.btn-delete-text:hover {
+  background: #b91c1c;
+  color: #fff;
+}
+
+/* ── BADGES Y ESTADOS ── */
+.badge-status {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.badge-status.lost { background: #fee2e2; color: #b91c1c; }
+.badge-status.found { background: #dcfce7; color: #15803d; }
+.badge-status.adoption { background: #dbeafe; color: #1d4ed8; }
+.badge-status.sighted { background: #fef3c7; color: #92400e; }
+
+.badge-role {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #f1f5f9;
+  color: #475569;
+  border: 1px solid var(--border-color);
+}
+
+/* ── ANIMACIONES ── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── IMÁGENES PREVIEW ── */
+.image-upload-preview img {
+  border: 2px solid var(--border-color);
+  padding: 4px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+}
+
+.no-img-placeholder {
+  width: 100px;
+  height: 100px;
+  background: #f1f5f9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  border: 2px dashed var(--border-color);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 1024px) {
+  .table-responsive {
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-title { font-size: 1.75rem; }
+  .table-header { flex-direction: column; align-items: stretch; }
+  .admin-tabs-nav { width: 100%; display: flex; }
+  .admin-tabs-nav .btn { flex: 1; padding: 8px 10px; }
+}
+
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+  padding: 15px;
+  background: #f1f5f9;
+  border-radius: 8px;
+}
+
+.checkbox-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  cursor: pointer;
+  background: white;
+  padding: 8px;
+  border-radius: 5px;
+  border: 1px solid #e2e8f0;
+}
+
+.checkbox-item input {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}

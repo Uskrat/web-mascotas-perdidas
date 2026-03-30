@@ -1,0 +1,292 @@
+/* ── Hero Section ────────────────────────────────────────── */
+.hero {
+  background: linear-gradient(160deg, var(--clr-sand) 0%, var(--clr-cream) 60%);
+  border-bottom: 1px solid var(--clr-border);
+  padding: 72px 0 64px;
+  overflow: hidden;
+}
+
+.hero-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+.hero-eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--clr-orange);
+  margin-bottom: 16px;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  margin-bottom: 20px;
+}
+
+.hero-title em { font-style: italic; color: var(--clr-orange); }
+
+.hero-subtitle { 
+  color: var(--clr-muted); 
+  font-size: 17px; 
+  max-width: 420px; 
+  margin-bottom: 32px; 
+}
+
+.hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+/* ── Hero Visual ─────────────────────────────────────────── */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  position: relative;
+}
+
+.hero-card {
+  background: #fff;
+  border: 1px solid var(--clr-border);
+  border-radius: var(--radius-lg);
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  box-shadow: var(--shadow-md);
+  animation: fadeInUp .5s ease both;
+}
+
+.hero-card-1 { animation-delay: .1s; }
+.hero-card-2 { animation-delay: .2s; margin-left: 32px; }
+.hero-emoji { font-size: 36px; flex-shrink: 0; }
+.hero-card-name { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; color: var(--clr-brown-dk); }
+.hero-card-sub { font-size: 13px; color: var(--clr-muted); margin-top: 2px; }
+
+.hero-stats {
+  display: flex;
+  gap: 24px;
+  background: var(--clr-brown-dk);
+  border-radius: var(--radius-lg);
+  padding: 20px 28px;
+  margin-left: 16px;
+  animation: fadeInUp .5s ease .3s both;
+}
+
+.stat { display: flex; flex-direction: column; }
+.stat-num { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: #fff; }
+.stat-label { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 2px; }
+
+/* ── How it works ────────────────────────────────────────── */
+.how-section {
+  padding: 72px 0;
+  background: #fff;
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.step-card {
+  text-align: center;
+  padding: 28px 20px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--clr-border);
+  background: var(--clr-cream);
+  transition: var(--transition);
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--clr-orange);
+}
+
+.step-icon { font-size: 36px; margin-bottom: 14px; }
+.step-title { font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; color: var(--clr-brown-dk); margin-bottom: 8px; }
+.step-desc { font-size: 14px; color: var(--clr-muted); line-height: 1.5; }
+
+/* ── Sección de Refugios (Marcas) ─────────────────────────── */
+.shelters-brands-section {
+  padding: 40px 0;
+  background: white;
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.brands-title {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--clr-muted);
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.shelters-brands-grid {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.shelter-brand-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 120px;
+  transition: all 0.3s ease;
+  position: relative; /* <--- AÑADE ESTO SI NO LO TIENE */
+}
+
+.brand-logo-wrap {
+  width: 100px;
+  height: 100px;
+  background: #f9f9f9;
+  border: 1px solid var(--clr-border);
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  position: relative; /* Base para el tooltip */
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  transition: all 0.3s ease;
+}
+
+.brand-logo-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: grayscale(100%);
+  opacity: 0.6;
+}
+
+.brand-name-tag {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--clr-muted);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* --- Hovers Refugios --- */
+.shelter-brand-card:hover .brand-logo-wrap {
+  border-color: var(--clr-orange);
+  background: white;
+  box-shadow: 0 10px 20px rgba(243, 156, 18, 0.1);
+  transform: translateY(-5px);
+}
+
+.shelter-brand-card:hover img {
+  filter: grayscale(0%);
+  opacity: 1;
+}
+
+.shelter-brand-card:hover .brand-name-tag {
+  color: var(--clr-orange);
+}
+
+/* ── Tooltips de Refugios ─────────────────────────────────── */
+.shelter-tooltip {
+  position: absolute;
+  left: 100%; /* Empezamos desde el borde derecho de la tarjeta */
+  top: 10px;  /* Ajusta la altura a tu gusto */
+  width: 220px;
+  background: white;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+  border: 1px solid var(--clr-border);
+  z-index: 100;
+  
+  visibility: hidden;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+  pointer-events: none;
+}
+
+.shelter-tooltip::after {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: 25px; /* Lo bajamos un poco para que apunte al logo */
+  transform: rotate(45deg);
+  width: 12px;
+  height: 12px;
+  background: white;
+  border-left: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.shelter-brand-card:hover .shelter-tooltip {
+  visibility: visible;
+  opacity: 1;
+  left: 110%; /* Se desplaza un poquito a la derecha al aparecer */
+}
+
+.shelter-tooltip h5 {
+  margin: 0 0 5px 0;
+  color: var(--clr-orange);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.shelter-tooltip p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--clr-brown-dk);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.tooltip-loc {
+  margin-top: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--clr-muted);
+  text-transform: uppercase;
+}
+
+/* ── CTA Section ─────────────────────────────────────────── */
+.cta-section {
+  background: var(--clr-orange);
+  padding: 64px 0;
+  margin-top: 40px;
+}
+
+.cta-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  text-align: center;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .hero-inner { grid-template-columns: 1fr; }
+  .hero-visual { display: none; }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .shelters-brands-grid { gap: 15px; }
+  .shelter-brand-card { width: 90px; }
+  .brand-logo-wrap { width: 80px; height: 80px; }
+  /* En móviles el tooltip suele estorbar, podrías ocultarlo o dejarlo así */
+}
+
+@media (max-width: 540px) {
+  .steps-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,329 @@
+/* --- Overlay y Box Principal --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 20px;
+}
+
+.modal-box {
+  background: #fff;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+}
+
+/* --- Header --- */
+.modal-header {
+  padding: 24px;
+  border-bottom: 1px solid var(--clr-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 22px;
+  color: var(--clr-brown-dk);
+  font-weight: 800;
+}
+
+.modal-subtitle {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--clr-muted);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: var(--clr-muted);
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* --- Barra de Progreso --- */
+.progress-container {
+  display: flex;
+  gap: 8px;
+  padding: 0 24px;
+  margin-top: -2px;
+}
+
+.progress-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--clr-border);
+  border-radius: 10px;
+  transition: background 0.3s ease;
+}
+
+.progress-bar.active {
+  background: var(--clr-orange);
+}
+
+/* --- Cuerpo del Formulario --- */
+.modal-body {
+  padding: 24px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 8px;
+  color: var(--clr-brown-dk);
+}
+
+.required {
+  color: #ef4444;
+}
+
+.form-select, .form-input, .form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--clr-border);
+  border-radius: 12px;
+  font-size: 15px;
+  transition: all 0.2s ease;
+  background: #fdfdfd;
+}
+
+.form-select:focus, .form-input:focus, .form-textarea:focus {
+  border-color: var(--clr-orange);
+  outline: none;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(243, 156, 18, 0.1);
+}
+
+/* --- Subida de Imagen --- */
+.image-upload-wrapper {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  background: #f8f9fa;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px dashed var(--clr-border);
+}
+
+.image-preview {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 2px solid #fff;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.btn-upload-custom {
+  background: #fff;
+  border: 1px solid var(--clr-border);
+  padding: 8px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-upload-custom:hover {
+  background: var(--clr-sand);
+}
+
+/* --- Caja de Información Refugio --- */
+.shelter-info-box {
+  display: flex;
+  gap: 15px;
+  padding: 20px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  border-radius: 16px;
+  align-items: center;
+}
+
+.shelter-icon {
+  font-size: 32px;
+}
+
+.shelter-details h4 {
+  margin: 0;
+  color: #1e40af;
+}
+
+.shelter-details p {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #1e3a8a;
+  line-height: 1.4;
+}
+
+/* --- Footer --- */
+.modal-footer {
+  padding: 24px;
+  border-top: 1px solid var(--clr-border);
+  display: flex;
+  gap: 12px;
+}
+
+.btn {
+  padding: 12px 24px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--clr-orange);
+  color: #fff;
+  flex: 2;
+}
+
+.btn-primary:hover {
+  background: #e67e22;
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: #f3f4f6;
+  color: var(--clr-muted);
+  flex: 1;
+}
+
+.error-message-modal {
+  margin: 0 24px 10px;
+  padding: 10px;
+  background: #fee2e2;
+  color: #b91c1c;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* --- Estado de Éxito --- */
+.success-state {
+  padding: 40px;
+  text-align: center;
+}
+
+.success-icon {
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+.success-text {
+  color: var(--clr-muted);
+  margin-bottom: 30px;
+  line-height: 1.5;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* --- Animaciones --- */
+.animation-slide-up {
+  animation: slideUp 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.checkbox-grid-modal {
+  display: grid;
+  gap: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.checkbox-item-modal {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.checkbox-item-modal:hover {
+  background: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+.checkbox-item-modal input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+}
+
+.loc-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.loc-text strong {
+  font-size: 13px;
+  color: #111827;
+}
+
+.loc-text small {
+  font-size: 11px;
+  color: #6b7280;
+}
+
+.radio-item-modal {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.radio-item-modal.selected {
+  border-color: #6366f1;
+  background: #f5f3ff;
+}
+
+.radio-item-modal input[type="radio"] {
+  accent-color: #6366f1;
+  transform: scale(1.2);
+}
+/* Esto hará que la opción seleccionada brille o cambie de color */
+.radio-item-modal.selected {
+  border-color: #4f46e5 !important;
+  background-color: #f5f3ff !important;
+  box-shadow: 0 0 0 1px #4f46e5;
+}
